@@ -1,0 +1,76 @@
+/* Variables de couleur et de forme, définies une seule fois puis réutilisées. */
+:root { --bg:#f6f5f2; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b; --accent:#1f3a5f; --ok:#2d6a4f; --bad:#9b2226; --line:#e3e1dc; --radius:12px; }
+/* Reset minimal : border-box évite que les paddings agrandissent les éléments. */
+* { box-sizing:border-box; margin:0; padding:0; }
+/* La carte est centrée horizontalement et verticalement dans la fenêtre. */
+body { font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+/* Conteneur principal du jeu : fond blanc, bordure discrète, ombre légère. */
+.card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:32px; width:100%; max-width:640px; box-shadow:0 10px 30px rgba(0,0,0,.05); }
+/* Titre principal des écrans « accueil » et « résultat ». */
+h1 { font-size:1.5rem; font-weight:600; letter-spacing:-.01em; margin-bottom:4px; }
+/* Titre de la question en cours. */
+h2 { font-size:1.15rem; font-weight:600; line-height:1.4; }
+/* Texte secondaire, plus gris et plus petit. */
+.muted { color:var(--muted); font-size:.9rem; }
+/* Bouton principal (Commencer, Suivant, Rejouer). */
+.btn { background:var(--accent); color:#fff; border:none; padding:11px 22px; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; font-size:.95rem; transition:background .15s; }
+/* Retour visuel au survol du bouton principal. */
+.btn:hover { background:#162a45; }
+/* Contour visible au clavier : indispensable pour l'accessibilité. */
+.btn:focus-visible, .opt:focus-visible, .chip:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+/* Bouton secondaire (Voir les réponses, Accueil). */
+.btn.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); }
+/* Survol du bouton secondaire. */
+.btn.secondary:hover { background:#f0eee9; }
+/* Variante rouge, disponible pour une action destructive. */
+.btn.danger { background:var(--bad); }
+/* Message « Nouveau record ! » affiché seulement si le score est battu. */
+.record { color:var(--ok); font-weight:600; margin-top:8px; }
+/* Les quatre réponses sont empilées dans une grille à une colonne. */
+.options { display:grid; gap:8px; margin:20px 0; }
+/* Une réponse est un vrai <button> : focusable au clavier et activable par Entrée. */
+.opt { background:#fff; padding:12px 14px; border-radius:8px; cursor:pointer; border:1px solid var(--line); transition:border-color .15s, background .15s; display:flex; align-items:center; gap:10px; font:inherit; text-align:left; width:100%; color:var(--ink); }
+/* Survol : on ne modifie pas une réponse déjà désactivée. */
+.opt:hover:not(:disabled) { border-color:var(--accent); background:#fafaf7; }
+/* Après une réponse, le curseur ne doit plus suggérer un clic. */
+.opt:disabled { cursor:default; }
+/* La bonne réponse est toujours mise en vert. */
+.opt.correct { background:#eaf3ee; border-color:var(--ok); color:var(--ok); }
+/* La mauvaise réponse choisie est mise en rouge. */
+.opt.wrong { background:#fbe9ea; border-color:var(--bad); color:var(--bad); }
+/* Sécurité supplémentaire : empêche tout clic sur les réponses figées. */
+.opt.disabled { pointer-events:none; opacity:.7; }
+/* Petite pastille numérotée 1, 2, 3 ou 4 devant chaque réponse. */
+.opt .key { background:var(--bg); color:var(--ink); width:24px; height:24px; border-radius:6px; display:grid; place-items:center; font-weight:600; font-size:.8rem; border:1px solid var(--line); }
+/* Barre de progression : rail gris. */
+.progress { height:4px; background:var(--line); border-radius:2px; margin:16px 0; overflow:hidden; }
+/* Partie colorée de la barre, dont la largeur est fixée en pourcentage par JS. */
+.progress-bar { height:100%; background:var(--accent); transition:width .3s; }
+/* Ligne de statistiques : question, score, chronomètre, catégorie. */
+.stats { display:flex; justify-content:space-between; margin-bottom:12px; color:var(--muted); font-size:.85rem; flex-wrap:wrap; gap:6px; }
+/* Alignement centre pour l'accueil et le résultat. */
+.center { text-align:center; }
+/* Score en très gros caractères sur l'écran de résultat. */
+.score-big { font-size:3.5rem; color:var(--accent); font-weight:700; line-height:1; }
+/* Chronomètre, gras et sombre par défaut. */
+.timer { font-weight:600; color:var(--ink); }
+/* Chronomètre en rouge pendant les 5 dernières secondes. */
+.timer.danger { color:var(--bad); }
+/* Conteneur des puces de catégories. */
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0; justify-content:center; }
+/* Puce de catégorie, elle aussi un bouton réellement focusable. */
+.chip { padding:7px 14px; border-radius:20px; background:#fff; cursor:pointer; border:1px solid var(--line); font:inherit; font-size:.85rem; transition:.15s; }
+/* Survol d'une puce non sélectionnée. */
+.chip:hover { border-color:var(--accent); }
+/* Puce sélectionnée : fond bleu et texte blanc. */
+.chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+/* Une ligne de la revue finale des réponses. */
+.review-item { padding:12px 0; border-bottom:1px solid var(--line); }
+/* Intitulé de la question dans la revue. */
+.review-item b { display:block; margin-bottom:2px; font-weight:600; }
+/* Classe générique pour masquer un élément sans le supprimer du DOM. */
+.hidden { display:none; }
+/* Texte invisible à l'écran mais annoncé aux lecteurs d'écran (role="status"). */
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+/* Sur les petits écrans : moins de marge et un score plus petit. */
+@media(max-width:480px){ .card{padding:20px} .score-big{font-size:2.8rem} }
